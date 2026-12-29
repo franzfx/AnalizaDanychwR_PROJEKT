@@ -1,4 +1,4 @@
-install.packages("nhanesA")
+#install.packages("nhanesA")
 library(nhanesA)
 library(plyr)
 library(dplyr)
@@ -21,7 +21,7 @@ tabele <- c(
   "DPQ_L", "HSQ_L"             # samopoczucie
 )
 
-#Zmień rok i dodaj może ze trzy okresy jeszcze
+# Możliwość zmiany okresu badania (sufiks po nazwie zmiennej)
 tabele <- c(
   "DEMO_L",                    # demografia, wagi próby
   "BMX_L",                     # pomiary ciała (BMI)
@@ -45,4 +45,6 @@ lista <- imap(lista, \(d, nazwa){
 })
 
 dane <- reduce(lista, left_join, by = "SEQN")
+
+dir.create("data", showWarnings = FALSE)
 saveRDS(dane, "data/nhanes_2021_2023_raw.rds")
