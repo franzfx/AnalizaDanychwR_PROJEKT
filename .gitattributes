@@ -1,2 +1,3 @@
-*.Rproj linguist-language=R
+*.Rproj linguist-vendored
 *.r linguist-language=R
+*.R linguist-language=R
