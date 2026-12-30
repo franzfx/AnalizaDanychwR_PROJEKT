@@ -18,7 +18,16 @@ knitr::opts_chunk$set(
   message = FALSE,
   warning = FALSE
 )
+library(tidyverse)
+library(naniar)
+library(psych)
+library(misty)
+library(nhanesA)
+library(knitr)
+library(kableExtra)
+
 dane_raw <- readRDS("data/nhanes_2021_2023_raw.rds")
+dane_cz_ETAP1 <- readRDS("data/dane_cz_ETAP1.rds")
 ```
 
 ## Streszczenie
@@ -39,11 +48,7 @@ Do bezpośredniego pobrania surowych danych z repozytorium CDC wykorzystano paki
 
 W niniejszej analizie zdecydowano się wykorzystać najbardziej aktualne dane dostępne w bazie CDC więc cykl 2021-2023, oznaczony sufiksem "L". W tabeli 2.1 zestawiono cechy wybrane do analizy i odpowiadające im moduły z pakietu nhanesA.
 
-```{r tabela 2.1}
-library(dplyr)
-library(knitr)
-library(kableExtra)
-
+```{r Tabela 2.1.}
 # Tworzymy transposed tibble, ponieważ my chcemy pisać wypisać co jest w jakim wierszu a nie kolumnie (jednoi drugie może dać ten sam efekt, ale tak jest względnie przejrzyście); nazwy z tyldą to nagłówki każdej kolumny a potem po prostu wypisujemy wiersze, po przecinku; używamu backticków aby nazwy otrzymały szare tło i stałą długość (i też zabezpiecza to w pewnym sensie przed nieporządanym formatowaniem)
 
 tribble(
@@ -73,6 +78,21 @@ Domyślnie każdy z modułów był osobną tabelą danych, jednakże każda z ni
 Po połączeniu modułów, pełna tabela surowych danych objęła `r nrow(dane_raw)` respondentów oraz `r ncol(dane_raw)` zmiennych, co stanowi solidny fundament do dalszej analizy.
 
 ### Analiza braków danych
+
+Analiza i zarządzanie brakami danych jest jednym z kluczowych etapów niniejszego projektu. W jego początkowej fazie, po wczytaniu surowych danych z pakietu `nhanesA`, tabela zawierała `r sum(is.na(dane_raw))` braków danych, co stanowiło `r round(pct_miss(dane_raw), 1)`% wszystkich danych. Ze względu na dużą liczbę zmiennych, na rysunku 2.1 ograniczono ich liczbę do 30 generujących najwięcej braków danych.
+
+```{r Rysunek 2.1.}
+dane_raw %>%
+  select(names(sort(colSums(is.na(.)), decreasing = T))[1:30]) %>% 
+  gg_miss_var(show_pct = T) +
+  labs(
+    title = "Rys. 2.1. Zmienne z największą liczbą braków danych (30 najwyższych)",
+    x = "Zmienna",
+    y = "Odsetek brakujących obserwacji [%]"
+  )
+```
+
+Biorąc pod uwagę tylko ~25% zmiennych z najwyższym stosunkiem NA do obserwacji, potwierdza się znaczenie zarządzanie brakami danych w tym projekcie. Dane medyczne bardzo często charakteryzują się znaczącym odsetkiem NA, przez co selekcja i późniejsze dekodowanie wartości zmiennych jest niezbędnym elementem analizy takiego zbioru danych.
 
 ## Czyszczenie danych
 
