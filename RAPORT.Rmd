@@ -18,6 +18,7 @@ knitr::opts_chunk$set(
   message = FALSE,
   warning = FALSE
 )
+dane_raw <- readRDS("data/nhanes_2021_2023_raw.rds")
 ```
 
 ## Streszczenie
@@ -67,7 +68,9 @@ tribble(
   collapse_rows(1, valign = "middle")
 ```
 
+Domyślnie każdy z modułów był osobną tabelą danych, jednakże każda z nich posiadała zmienną "SEQN" czyli unikalny identyfikator respondenta. Dzięki temu można było połączyć wszystkie moduły w jedną tabelę danych poprzez funkcję `left_join`. Część zmiennych w oryginalnych modułach posiadała wagi losowania (zmienne z prefiksem `WT`), dlatego jeżeli połączonoby moduły bez uprzedniego tychże wag, pełna tabela danych zawierałaby zduplikowane kolumny o tych samych nazwach, co znacznie utrudniłoby późniejsze przetwarzanie danych do analizy. Dlatego, przed połączeniem modułów, usunięto zmienne wagowe, pozostawiając je jedynie dla modułu demograficznego DEMO_L oraz podpróby laboratoryjnej HDL_L. Zdecydowano się na to, ponieważ wagi w DEMO_L są podstawowe dla całego badania, a wagi w HDL_L umożliwiają poprawną gradację wyników laboratoryjnych (badania m.in. na poziom glukozy we krwi na czczo nie były wykonywane dla osób, które nie zadelkarowały chorowania na cukrzycę).
 
+Po połączeniu modułów, pełna tabela surowych danych objęła `r nrow(dane_raw)` respondentów oraz `r ncol(dane_raw)` zmiennych, co stanowi solidny fundament do dalszej analizy.
 
 ### Analiza braków danych
 
