@@ -21,17 +21,6 @@ tabele <- c(
   "DPQ_L", "HSQ_L"             # samopoczucie
 )
 
-# Możliwość zmiany okresu badania (sufiks po nazwie zmiennej)
-tabele <- c(
-  "DEMO_L",                    # demografia, wagi próby
-  "BMX_L",                     # pomiary ciała (BMI)
-  "HDL_L", "TCHOL_L",          # cholesterol
-  "BPQ_L", "MCQ_L",            # ciśnienie, choroby przewlekłe
-  "DIQ_L", "GHB_L", "GLU_L",   # cukrzyca
-  "SLQ_L",                     # sen
-  "OCQ_L",                     # praca
-  "DPQ_L", "HSQ_L"             # samopoczucie
-)
 
 #Stworzenie listy, w której nadajemy nazwy obiektom w "tabele"
 
