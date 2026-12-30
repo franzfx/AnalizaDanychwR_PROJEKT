@@ -2,41 +2,77 @@
 title: "Raport"
 author: "Franciszek Żuchowski, Julia Wałdoch"
 date: "2026-11-22"
-output: html_document
+output: 
+  html_document
+    toc: true
+    toc_float: true
+    toc-location: left
+    toc_depth: 4
+    theme: cosmo
+    code_folding: 
 ---
 
-# TYTUŁ RAPORTU/PROJEKTU
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE
+)
+```
 
 ## Streszczenie
 
 (na później)
 
-## Spis treści
-
-
-
 ## Wstęp
-
-
 
 ## Wybór Danych
 
-### Biblioteka nhanes
+### Badanie NHANES
 
-### wybór zmiennych
+Analizowane dane pochodzą z programu NHANES (ang. *National Health and Nutrition Examination Survey*), prowadzonego przez amerykańskie CDC (ang. *Centers for Disease Control and Prevention / NCHS*). Głównym elementem programu jest cykliczne, ogólnokrajowe badanie przekrojowe łączące wywiad kwetionariuszowy z pomiarami fizycznymi i badaniami laboratoryjnymi. Na część kwestionariuszową składają się pytania dotyczące m.in. demografii, snu, pracy czy zdrowia psychicznego. Najczęściej badania przeprowadzane są w cyklach 2-3 letnich, przy czym z powodu wybuchu pandemii COVID-19 zbieranie danych dla wówczas trwającego cyklu zostało przerwane.
 
-### 
+Do bezpośredniego pobrania surowych danych z repozytorium CDC wykorzystano pakiet nhanesA w środkowisku R, który automatyzuje dostęp do plików XPT. Dzięki temu może natychmiastowo dekodować odpowiedzi kwestionariuszowe, co znacznie usprawnia proces zdobywania danych do analizy. Każdy cykl badania ma swoje oznaczenie w formie sufiksu literowego dopisywanego do każdej nazwy modułu i zmiennej, np. moduł demograficzny z cyklu 2017-2018 ozacza się DEMO_J.
+
+### Wybór i charakterystyka zmiennych
+
+W niniejszej analizie zdecydowano się wykorzystać najbardziej aktualne dane dostępne w bazie CDC więc cykl 2021-2023, oznaczony sufiksem "L". W tabeli 2.1 zestawiono cechy wybrane do analizy i odpowiadające im moduły z pakietu nhanesA.
+
+```{r tabela 2.1}
+library(dplyr)
+library(knitr)
+library(kableExtra)
+
+# Tworzymy transposed tibble, ponieważ my chcemy pisać wypisać co jest w jakim wierszu a nie kolumnie (jednoi drugie może dać ten sam efekt, ale tak jest względnie przejrzyście); nazwy z tyldą to nagłówki każdej kolumny a potem po prostu wypisujemy wiersze, po przecinku; używamu backticków aby nazwy otrzymały szare tło i stałą długość (i też zabezpiecza to w pewnym sensie przed nieporządanym formatowaniem)
+
+tribble(
+  ~Kategoria,                ~`Moduł NHANES`, ~`Opis modułu`,
+  "Demografia",              "`DEMO_L`",      "Dane demograficzne i wagi próby",
+  "Pomiary ciała",           "`BMX_L`",       "Wskaźnik masy ciała (BMI)",
+  "Cholesterol",             "`HDL_L`",       "Cholesterol HDL",
+  "Cholesterol",             "`TCHOL_L`",     "Cholesterol całkowity",
+  "Ciśnienie i choroby",     "`BPQ_L`",       "Nadciśnienie tętnicze",
+  "Ciśnienie i choroby",     "`MCQ_L`",       "Choroby przewlekłe",
+  "Cukrzyca",                "`DIQ_L`",       "Diagnoza cukrzycy",
+  "Cukrzyca",                "`GHB_L`",       "Hemoglobina glikowana (HbA1c)",
+  "Cukrzyca",                "`GLU_L`",       "Glukoza na czczo",
+  "Sen",                     "`SLQ_L`",       "Długość i nawyki snu",
+  "Praca",                   "`OCQ_L`",       "Status i czas pracy",
+  "Samopoczucie i depresja", "`DPQ_L`",       "Objawy depresyjne (PHQ-9)",
+  "Samopoczucie i depresja", "`HSQ_L`",       "Ogólny stan zdrowia"
+) %>%
+  
+  kable(format = "html", caption = "Wykorzystane moduły NHANES (2021–2023)") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE) %>%
+  collapse_rows(1, valign = "middle")
+```
+
+
 
 ### Analiza braków danych
 
-
-
 ## Czyszczenie danych
 
-
-
 ## Analiza opisowa
-
-
 
 ## Wnioskowanie statystyczne
