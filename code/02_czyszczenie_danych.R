@@ -59,7 +59,7 @@ dane_ETAP1 <- dane%>%
     trudnosci_przez_objawy = DPQ100
   )
 
-dane_ETAP1 <- saveRDS(dane_ETAP1, "data/dane_cz_ETAP1.rds")
+saveRDS(dane_ETAP1, "data/dane_ETAP1.rds")
 
 # Sprawdzenie liczby braków - po wybraniu konkretnych zmiennych mamy 152407 (spadek z ~53,4% do ~36,5%, co jest 
 # również spowodowane wybraniem zmiennych dla węższych grup)
