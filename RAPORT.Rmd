@@ -27,7 +27,7 @@ library(knitr)
 library(kableExtra)
 
 dane_raw <- readRDS("data/nhanes_2021_2023_raw.rds")
-dane_cz_ETAP1 <- readRDS("data/dane_cz_ETAP1.rds")
+dane_ETAP1 <- readRDS("data/dane_ETAP1.rds")
 ```
 
 ## Streszczenie
@@ -96,6 +96,12 @@ Biorąc pod uwagę tylko ~25% zmiennych z najwyższym stosunkiem NA do obserwacj
 
 ## Czyszczenie danych
 
+### Selekcja próby badawczej i standaryzacja nazewnictwa
+
+  Pomimo dokładnego wyselekcjonowania modułów poddanych analizie, które odpowiadały konkretnym kategoriom, znaczna część z `r ncol(dane_raw)` oryginalnych zmiennych była zbędna. Dlatego w kolejnych etapach niniejszej analizy dążono do stworzenia takiego zestawu zmiennych, który jak najdokładniej posłużyłby do zweryfikowania postawionych hipotez badawczych. 
+  Na początek z oryginalnych kolumn w tabeli danych pozostawiono ich wyłącznie `r ncol(dane_ETAP1)` oraz przetłumaczono je z anglojęzycznych skrótów na język polski. Wyselekcjonowane zmienne dopasowano do 5 kategorii: Identyfikator i demografia, zdrowie i metabolizm, sen, praca, samopoczucie / PHQ-9. Na pierwszą z nich składają się identyfikator SEQN(id) oraz podstawowe tzw. dane metryczkowe, więc m.in. `wiek`,`plec`, `wyksztalcenie` czy `stan_cywilny`. Do kategorii zdrowie i metabolizm dołączono zmienne związane z badaniem cholesterolu, glukozy we krwi oraz ciśnienia krwi. Kategorie sen i praca skupiają się głównie na zmiennych określających m.in. długość snu w tygodniu i w weekend oraz `status_pracy` i `godziny_pracy`. Główną składową ostatniej kategorii, samopoczucia, są wyniki testu na samopoczucie, których wyniki przechodzą od najlepszego samopoczucia do sytuacji ekstremalnych takich jak myśli samobójcze. Odpowiedzi na każde z 9 pytań zostały zawarte w zmiennych od `phq_01` do `phq_09`. Całą kategorię dopełnia zmienna określająca jak bardzo wymienione w punktach 1–9 objawy depresyjne utrudniły respondentowi pracę, obowiązki domowe lub relacje z innymi ludźmi. 
+  
+  
 ## Analiza opisowa
 
 ## Wnioskowanie statystyczne
