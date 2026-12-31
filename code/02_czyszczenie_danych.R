@@ -64,6 +64,7 @@ saveRDS(dane_ETAP1, "data/dane_ETAP1.rds")
 # Sprawdzenie liczby braków - po wybraniu konkretnych zmiennych mamy 152407 (spadek z ~53,4% do ~36,5%, co jest 
 # również spowodowane wybraniem zmiennych dla węższych grup)
 sum(is.na(dane_ETAP1))
+round(pct_miss(dane_ETAP1a), 1)
 
 # kontrola które zmienne "generują" najwięcej braków - na wykresie widać wyraźnie że zmienna praca_pelny_etet ma
 # ok. 10 tys. braków danych
@@ -71,8 +72,9 @@ dane_ETAP1%>%
   gg_miss_var()
 
 # wyrzucenie zmiennej praca_pelny_etat z powodu prawie 90% NA oraz znikomej przydatnosci dla późniejszych analiz
-dane_do_zmian <- dane_ETAP1%>%
+dane_ETAP1a <- dane_ETAP1%>%
   select(-praca_pelny_etat)
+saveRDS(dane_ETAP1a, "data/dane_ETAP1a.rds")
 
 # xxxxxxxxxxxxxxxxxxxxxxxxxxx
 
@@ -81,22 +83,22 @@ dane_do_zmian <- dane_ETAP1%>%
 # ETAP 2
 
 # Kolejny krok to weryfikacja typów danych w poszczególnych zmiennych
-glimpse(dane_do_zmian)
+glimpse(dane_ETAP1a)
 
 # Wybór unikalnych (unique) wartości z każdej kolumny, które są factorem albo characterem i zmiana tych wartości na 
 # character dzięki czemu można je sortować alfabetycznie
-dane_do_zmian%>%
+dane_ETAP1a%>%
   select(where(is.factor), where(is.character), -starts_with("zasypianie_robocze"), -starts_with( "budzenie_robocze"), -starts_with("zasypianie_weekend"), -starts_with("budzenie_weekend"))%>%
   lapply(function(x) sort(unique(as.character(x)), na.last = T))
 
 # Sprawdzam min i max dla każdej zmiennej żeby zdekodować ewentualne duże wartości np. "999"
-dane_do_zmian%>%
+dane_ETAP1a%>%
   select(where(is.numeric))%>%
   summary()
 # Jedyne gdzie się pojawiają jakieś esktremalne i mało realne to gdziny_pracy więc w kolejnym korku zmieniamy je na braki
 
 # Dodajemy wszystkie zmiany w jednym ciągu
-dane_ETAP2 <- dane_do_zmian%>%
+dane_ETAP2 <- dane_ETAP1a%>%
   
   # 1. Zmiana odstajacych wartości uzupełniających na NA w celu ujednolicenia zapisu w kolumnie
   mutate(godziny_pracy = ifelse(godziny_pracy >= 77777, NA, godziny_pracy))%>% 
